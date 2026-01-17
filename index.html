@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Tes Kepribadian Putri Disney</title>
+
+  <!-- Font lucu -->
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Baloo 2', cursive;
+      background-color: #f7f1e8; /* krem lembut */
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* GOLD MENGKILAP */
+    .gold {
+      background: linear-gradient(
+        90deg,
+        #b8860b,
+        #ffd700,
+        #fff1a8,
+        #ffd700,
+        #b8860b
+      );
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shine 3s linear infinite;
+      text-shadow: 0 1px 1px rgba(255,215,0,0.4);
+    }
+
+    @keyframes shine {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    .card {
+      background-color: #fffdf9;
+      border-radius: 22px;
+      padding: 26px;
+      max-width: 520px;
+      margin: auto;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    p {
+      font-size: 18px;
+    }
+
+    button {
+      width: 100%;
+      margin: 10px 0;
+      padding: 14px;
+      font-size: 18px;
+      font-family: 'Baloo 2', cursive;
+      border: none;
+      border-radius: 14px;
+      background-color: #ddb892;
+      color: #5a3e2b;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #cfa57a;
+    }
+
+    .progress {
+      font-size: 14px;
+      color: #a78a6d;
+      margin-bottom: 10px;
+    }
+
+    .result {
+      font-size: 24px;
+      margin: 16px 0;
+    }
+
+    @media print {
+      button {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <h2 class="gold">👑 Tes Kepribadian Putri Disney 👑</h2>
+  <p class="progress" id="progress"></p>
+  <p id="question" class="gold"></p>
+  <div id="answers"></div>
+</div>
+
+<script>
+  const questions = [
+    {
+      text: "Saat libur, kamu paling suka…",
+      answers: [
+        { text: "🌊 Bertualang", princess: "Ariel" },
+        { text: "📚 Membaca", princess: "Belle" },
+        { text: "🎶 Bernyanyi", princess: "Elsa" }
+      ]
+    },
+    {
+      text: "Temanmu sedih, kamu akan…",
+      answers: [
+        { text: "🤍 Menemani", princess: "Cinderella" },
+        { text: "💪 Menyemangati", princess: "Mulan" },
+        { text: "🌸 Menghibur", princess: "Rapunzel" }
+      ]
+    },
+    {
+      text: "Kamu paling nyaman berada di…",
+      answers: [
+        { text: "🏰 Rumah", princess: "Aurora" },
+        { text: "🌳 Alam", princess: "Moana" },
+        { text: "📖 Tempat tenang", princess: "Belle" }
+      ]
+    },
+    {
+      text: "Orang lain melihatmu sebagai anak yang…",
+      answers: [
+        { text: "❄️ Tenang", princess: "Elsa" },
+        { text: "🌈 Ceria", princess: "Rapunzel" },
+        { text: "🔥 Berani", princess: "Mulan" }
+      ]
+    },
+    {
+      text: "Warna yang kamu suka adalah…",
+      answers: [
+        { text: "💙 Biru", princess: "Ariel" },
+        { text: "💛 Kuning", princess: "Belle" },
+        { text: "💖 Pink", princess: "Aurora" }
+      ]
+    },
+    {
+      text: "Jika menghadapi masalah, kamu akan…",
+      answers: [
+        { text: "💭 Memikirkan dengan tenang", princess: "Jasmine" },
+        { text: "🔥 Menghadapinya langsung", princess: "Mulan" },
+        { text: "🌊 Mencoba jalan baru", princess: "Moana" }
+      ]
+    },
+    {
+      text: "Hewan favoritmu adalah…",
+      answers: [
+        { text: "🐠 Ikan", princess: "Ariel" },
+        { text: "🐯 Harimau", princess: "Jasmine" },
+        { text: "🐦 Burung", princess: "Cinderella" }
+      ]
+    },
+    {
+      text: "Kegiatan yang paling kamu suka…",
+      answers: [
+        { text: "🎨 Berkreasi", princess: "Rapunzel" },
+        { text: "📚 Belajar", princess: "Belle" },
+        { text: "🎵 Bernyanyi", princess: "Elsa" }
+      ]
+    },
+    {
+      text: "Jika jadi pemimpin, kamu ingin…",
+      answers: [
+        { text: "⚖️ Adil", princess: "Cinderella" },
+        { text: "🧠 Bijaksana", princess: "Jasmine" },
+        { text: "🔥 Tegas", princess: "Mulan" }
+      ]
+    },
+    {
+      text: "Hal terpenting bagimu adalah…",
+      answers: [
+        { text: "❤️ Kebaikan", princess: "Cinderella" },
+        { text: "🌟 Kebebasan", princess: "Ariel" },
+        { text: "✨ Menjadi diri sendiri", princess: "Elsa" }
+      ]
+    }
+  ];
+
+  let index = 0;
+  const score = {};
+
+  function showQuestion() {
+    document.getElementById("progress").innerText =
+      `Pertanyaan ${index + 1} dari ${questions.length}`;
+    document.getElementById("question").innerText =
+      questions[index].text;
+
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    questions[index].answers.forEach(a => {
+      const btn = document.createElement("button");
+      btn.innerText = a.text;
+      btn.onclick = () => {
+        score[a.princess] = (score[a.princess] || 0) + 1;
+        index++;
+        index < questions.length ? showQuestion() : showResult();
+      };
+      answersDiv.appendChild(btn);
+    });
+  }
+
+  function showResult() {
+    const result = Object.keys(score).reduce((a, b) =>
+      score[a] > score[b] ? a : b
+    );
+
+    document.getElementById("card").innerHTML = `
+      <h2 class="gold">✨ Hasil Tes ✨</h2>
+      <p class="result gold">👑 Kamu paling mirip dengan</p>
+      <h3 class="gold">${result}</h3>
+
+      <button onclick="location.reload()">🔄 Ulangi Tes</button>
+      <button onclick="window.print()">📄 Print Hasil</button>
+    `;
+  }
+
+  showQuestion();
+</script>
+
+</body>
+</html>
